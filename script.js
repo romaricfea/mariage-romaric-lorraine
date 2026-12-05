@@ -68,7 +68,7 @@ const CONFIG = {
   // Lien du tableau Google Sheets des réponses (adresse qui finit par /exec, voir le guide
   // GUIDE-TABLEAU-RSVP.md). S'il est rempli, chaque réponse s'enregistre toute seule dans
   // votre tableau. S'il est vide, la réponse part par WhatsApp comme avant.
-  lienTableau: "",
+  lienTableau: "https://script.google.com/macros/s/AKfycbwPHXAoSpNdGFy6eqaEWHQGzHwag_PD4_dcR3BAgKFVnhdo3kj-vFC8BvqNR85dE-YASw/exec",
 
   hashtag: "#RomaricEtLorraine2027"
 };
