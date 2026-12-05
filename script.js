@@ -257,7 +257,7 @@ const CONFIG = {
       btnEnvoyer.disabled = false;
       btnEnvoyer.textContent = "Envoyer par WhatsApp";
       $("#e-envoi").textContent = "La connexion a échoué. Appuyez à nouveau pour envoyer votre réponse par WhatsApp.";
-      CONFIG.lienTableau = "";
+      CONFIG.lienTableau = "https://script.google.com/macros/s/AKfycbwPHXAoSpNdGFy6eqaEWHQGzHwag_PD4_dcR3BAgKFVnhdo3kj-vFC8BvqNR85dE-YASw/exec";
     });
   });
   $("#merci-fermer").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
