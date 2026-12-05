@@ -212,15 +212,18 @@ const CONFIG = {
   const btnEnvoyer = f.querySelector('button[type="submit"]');
   if (CONFIG.lienTableau) {
     btnEnvoyer.textContent = "Envoyer ma réponse";
-    $("#aide-envoi").textContent = "Votre réponse nous parvient directement. Vous pouvez la modifier en répondant à nouveau avec le même nom.";
+    $("#aide-envoi").textContent = "Votre réponse nous parvient directement. Vous pouvez la modifier en répondant à nouveau avec le même numéro.";
   }
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     const nom = f.nom.value.trim(), pres = f.pres.value;
     $("#e-nom").textContent = nom ? "" : "Indiquez votre nom.";
     $("#e-pres").textContent = pres ? "" : "Choisissez une réponse.";
+    const telOk = f.tel.value.replace(/\D/g, "").length >= 8;
+    $("#e-tel").textContent = telOk ? "" : "Indiquez votre numéro de téléphone.";
     if (!nom) { f.nom.focus(); return; }
     if (!pres) return;
+    if (!telOk) { f.tel.focus(); return; }
     const lignes = [
       "Réponse à l'invitation de " + CONFIG.prenoms,
       "Nom : " + nom,
