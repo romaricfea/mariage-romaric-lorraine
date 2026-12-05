@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3d30">
+<title>Romaric &amp; Lorraine · 20 février 2027</title>
+<meta name="description" content="Romaric et Lorraine vous invitent à leur mariage, le samedi 20 février 2027 à Abidjan.">
+<!-- Aperçu du lien (WhatsApp, Facebook…). Après la mise en ligne, remplacez « photos/apercu.jpg » par l’adresse complète, ex. https://votre-site.vercel.app/photos/apercu.jpg -->
+<meta property="og:type" content="website">
+<meta property="og:title" content="Romaric &amp; Lorraine · 20 février 2027">
+<meta property="og:description" content="Vous êtes invités à notre mariage à Abidjan. Ouvrez l’invitation et confirmez votre présence.">
+<meta property="og:image" content="photos/apercu.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400&family=Cinzel:wght@400;600&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="photos/accueil.jpg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body class="ferme">
+
+<!-- ============ L'OUVERTURE : enveloppe ============ -->
+<div class="intro" id="intro">
+  <div class="enveloppe" id="enveloppe">
+    <div class="env-dos"></div>
+    <div class="carte">
+      <p class="carte-sur">Faire-part de mariage</p>
+      <p class="carte-noms" data-t="prenoms"></p>
+      <p class="carte-date" data-t="dateCourte"></p>
+    </div>
+    <div class="env-poche"></div>
+    <div class="env-rabat"></div>
+    <div class="cachet" aria-hidden="true"><span data-t="initiales"></span></div>
+  </div>
+  <p class="intro-pour">Une invitation pour vous</p>
+  <button class="bouton bouton-or" id="ouvrir" type="button">Ouvrir notre invitation</button>
+</div>
+
+<main id="site" aria-hidden="true">
+
+  <!-- 1. ACCUEIL -->
+  <section class="accueil" id="accueil">
+    <img class="accueil-photo" src="photos/accueil.jpg" alt="" fetchpriority="high">
+    <div class="accueil-voile"></div>
+    <div class="accueil-texte">
+      <p class="sur-titre apparait" data-t="surTitre"></p>
+      <h1 class="noms apparait"><span data-t="prenom1"></span><span class="et">&amp;</span><span data-t="prenom2"></span></h1>
+      <p class="accueil-phrase apparait" data-t="phraseAccueil"></p>
+      <p class="accueil-date apparait" data-t="dateLongue"></p>
+      <div class="rebours apparait" aria-label="Compte à rebours jusqu’au mariage">
+        <div><b id="cr-j">0</b><span>jours</span></div>
+        <div><b id="cr-h">0</b><span>heures</span></div>
+        <div><b id="cr-m">0</b><span>minutes</span></div>
+        <div><b id="cr-s">0</b><span>secondes</span></div>
+      </div>
+    </div>
+    <a class="defiler" href="#galerie" aria-label="Descendre vers la suite">⌄</a>
+  </section>
+
+  <!-- 2. GALERIE -->
+  <section class="bloc" id="galerie">
+    <p class="intertitre apparait">Nos moments</p>
+    <h2 class="titre mots" data-t="titreGalerie"></h2>
+    <div class="galerie" id="galerie-photos"></div>
+  </section>
+
+  <!-- PROGRAMME -->
+  <section class="bloc bloc-clair" id="programme">
+    <p class="intertitre apparait">Samedi 20 février 2027</p>
+    <h2 class="titre mots">Le programme</h2>
+    <ol class="programme" id="programme-liste"></ol>
+  </section>
+
+  <!-- LE LIEU -->
+  <section class="bloc" id="lieu">
+    <p class="intertitre apparait">Où nous retrouver</p>
+    <h2 class="titre mots">Les lieux</h2>
+    <div class="lieux" id="lieux"></div>
+  </section>
+
+  <!-- TENUE -->
+  <section class="bloc bloc-clair" id="tenue">
+    <p class="intertitre apparait">Dress code</p>
+    <h2 class="titre mots">La tenue</h2>
+    <p class="texte apparait" data-t="tenueTexte"></p>
+    <div class="pastilles apparait" id="pastilles"></div>
+  </section>
+
+  <!-- CONFIRMER MA PRÉSENCE -->
+  <section class="bloc bloc-terre" id="reponse">
+    <p class="intertitre apparait">RSVP</p>
+    <h2 class="titre mots">Confirmer ma présence</h2>
+    <p class="texte apparait">Merci de nous répondre avant le <strong data-t="dateLimite"></strong>.</p>
+    <button class="bouton bouton-or apparait" id="ouvrir-formulaire" type="button">Répondre à l’invitation</button>
+  </section>
+
+  <!-- PIED DE PAGE -->
+  <footer class="pied">
+    <p class="pied-merci mots">Merci de faire partie de notre histoire</p>
+    <p class="pied-initiales apparait" data-t="initiales"></p>
+    <p class="pied-hashtag apparait" data-t="hashtag"></p>
+  </footer>
+</main>
+
+<!-- Formulaire de réponse (envoyé par WhatsApp) -->
+<dialog class="formulaire" id="formulaire" aria-labelledby="f-titre">
+  <form id="f" novalidate>
+    <button class="fermer" type="button" id="fermer" aria-label="Fermer">×</button>
+    <h2 class="titre" id="f-titre">Votre réponse</h2>
+    <label for="nom">Nom et prénom</label>
+    <input id="nom" name="nom" autocomplete="name" required>
+    <p class="erreur" id="e-nom"></p>
+
+    <p class="label" id="l-pres">Serez-vous des nôtres ?</p>
+    <div class="choix" role="radiogroup" aria-labelledby="l-pres">
+      <label><input type="radio" name="pres" value="oui"><span>Oui, avec joie</span></label>
+      <label><input type="radio" name="pres" value="non"><span>Non, avec regret</span></label>
+    </div>
+    <p class="erreur" id="e-pres"></p>
+
+    <label for="acc">Accompagnants (sans vous compter)</label>
+    <select id="acc" name="acc">
+      <option value="0">Aucun</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option>
+    </select>
+
+    <label for="tel">Téléphone ou WhatsApp</label>
+    <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+225 07 00 00 00 00">
+
+    <label for="msg">Un mot pour nous (facultatif)</label>
+    <textarea id="msg" name="msg" rows="3" maxlength="600"></textarea>
+
+    <button class="bouton bouton-vert" type="submit">Envoyer par WhatsApp</button>
+    <p class="aide">WhatsApp s’ouvre avec votre réponse déjà écrite : il ne reste qu’à appuyer sur Envoyer.</p>
+  </form>
+</dialog>
+
+<script src="script.js"></script>
+</body>
+</html>
