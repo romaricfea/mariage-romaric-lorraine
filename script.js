@@ -65,6 +65,10 @@ const CONFIG = {
   // Facultatif : lien d'un formulaire externe (Google Forms, Tally…). S'il est rempli,
   // le bouton « Répondre » ouvre ce formulaire à la place du formulaire WhatsApp.
   formulaireExterne: "",
+  // Lien du tableau Google Sheets des réponses (adresse qui finit par /exec, voir le guide
+  // GUIDE-TABLEAU-RSVP.md). S'il est rempli, chaque réponse s'enregistre toute seule dans
+  // votre tableau. S'il est vide, la réponse part par WhatsApp comme avant.
+  lienTableau: "",
 
   hashtag: "#RomaricEtLorraine2027"
 };
@@ -200,6 +204,16 @@ const CONFIG = {
       $("#e-pres").textContent = "";
     }
   });
+  const envoyerWhatsApp = (lignes) => {
+    const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lignes.join("\n"));
+    const w = window.open(url, "_blank");
+    if (w) w.opener = null; else window.location.href = url;
+  };
+  const btnEnvoyer = f.querySelector('button[type="submit"]');
+  if (CONFIG.lienTableau) {
+    btnEnvoyer.textContent = "Envoyer ma réponse";
+    $("#aide-envoi").textContent = "Votre réponse nous parvient directement. Vous pouvez la modifier en répondant à nouveau avec le même nom.";
+  }
   f.addEventListener("submit", (e) => {
     e.preventDefault();
     const nom = f.nom.value.trim(), pres = f.pres.value;
@@ -215,8 +229,36 @@ const CONFIG = {
     if (pres === "oui") lignes.push("Accompagnants : " + f.acc.value);
     if (f.tel.value.trim()) lignes.push("Téléphone : " + f.tel.value.trim());
     if (f.msg.value.trim()) lignes.push("Message : " + f.msg.value.trim());
-    const url = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lignes.join("\n"));
-    const w = window.open(url, "_blank");
-    if (w) w.opener = null; else window.location.href = url;
+
+    if (!CONFIG.lienTableau) { envoyerWhatsApp(lignes); return; }
+
+    btnEnvoyer.disabled = true;
+    btnEnvoyer.textContent = "Envoi en cours…";
+    $("#e-envoi").textContent = "";
+    fetch(CONFIG.lienTableau, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({
+        nom, presence: pres,
+        accompagnants: pres === "oui" ? f.acc.value : "0",
+        telephone: f.tel.value.trim(),
+        message: f.msg.value.trim(),
+        piege: f.site_web.value
+      })
+    }).then(() => {
+      f.hidden = true;
+      $("#merci-titre").textContent = pres === "oui" ? "Merci, à très bientôt !" : "Merci pour votre réponse";
+      $("#merci-texte").textContent = pres === "oui"
+        ? "Votre présence est bien notée. Nous avons hâte de célébrer ce jour avec vous."
+        : "Vous allez nous manquer. Merci d’avoir pris le temps de nous répondre.";
+      $("#merci").hidden = false;
+    }).catch(() => {
+      btnEnvoyer.disabled = false;
+      btnEnvoyer.textContent = "Envoyer par WhatsApp";
+      $("#e-envoi").textContent = "La connexion a échoué. Appuyez à nouveau pour envoyer votre réponse par WhatsApp.";
+      CONFIG.lienTableau = "";
+    });
   });
+  $("#merci-fermer").addEventListener("click", () => dlg.close ? dlg.close() : dlg.removeAttribute("open"));
 })();

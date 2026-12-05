@@ -206,3 +206,11 @@ body:not(.ferme) .accueil-photo { transform: scale(1); }
   .apparait, .mot > span { opacity: 1 !important; transform: none !important; }
   .photo img, .accueil-photo { transform: none !important; }
 }
+
+/* Réponse enregistrée */
+.formulaire .piege { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
+.formulaire form[hidden], .merci[hidden] { display: none; }
+.merci { padding: 40px 24px 32px; text-align: center; }
+.merci-initiales { font-family: "Pinyon Script", cursive; font-size: 44px; color: var(--terracotta, #c8643b); margin: 0 0 6px; }
+.merci .texte { margin: 8px 0 24px; }
+.formulaire button:disabled { opacity: .6; cursor: wait; }

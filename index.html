@@ -103,7 +103,7 @@
   </footer>
 </main>
 
-<!-- Formulaire de réponse (envoyé par WhatsApp) -->
+<!-- Formulaire de réponse (enregistré dans le tableau Google Sheets, ou envoyé par WhatsApp) -->
 <dialog class="formulaire" id="formulaire" aria-labelledby="f-titre">
   <form id="f" novalidate>
     <button class="fermer" type="button" id="fermer" aria-label="Fermer">×</button>
@@ -130,9 +130,19 @@
     <label for="msg">Un mot pour nous (facultatif)</label>
     <textarea id="msg" name="msg" rows="3" maxlength="600"></textarea>
 
+    <!-- Champ invisible anti-robots : ne pas supprimer -->
+    <input class="piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+
     <button class="bouton bouton-vert" type="submit">Envoyer par WhatsApp</button>
-    <p class="aide">WhatsApp s’ouvre avec votre réponse déjà écrite : il ne reste qu’à appuyer sur Envoyer.</p>
+    <p class="erreur" id="e-envoi" role="alert"></p>
+    <p class="aide" id="aide-envoi">WhatsApp s’ouvre avec votre réponse déjà écrite : il ne reste qu’à appuyer sur Envoyer.</p>
   </form>
+  <div class="merci" id="merci" hidden role="status">
+    <p class="merci-initiales" data-t="initiales"></p>
+    <h2 class="titre" id="merci-titre"></h2>
+    <p class="texte" id="merci-texte"></p>
+    <button class="bouton bouton-vert" type="button" id="merci-fermer">Fermer</button>
+  </div>
 </dialog>
 
 <script src="script.js"></script>
